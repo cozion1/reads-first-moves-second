@@ -3,6 +3,8 @@
 **A home robot dog that reads the person before it walks toward them.**
 Built for the Cyberwave Builders Program, Cohort 3, Simulation Track (December 2026).
 
+**Demo video (83 seconds, Hebrew narration with English subtitles):** https://youtu.be/iEOGf6SjLd4
+
 ![The robot dog in the simulated room, after it walked toward the person](media/dog_walked_08m.jpg)
 
 ## The problem
