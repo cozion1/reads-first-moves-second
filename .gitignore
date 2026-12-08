@@ -1,0 +1,12 @@
+.env
+.env.*
+state/
+__pycache__/
+node_modules/
+*.mp4
+# internal notes, not part of the public project
+PLAN.md
+QUESTION_builders_faq.md
+VIDEO_SCRIPT.md
+POST.md
+try_dispatch.py

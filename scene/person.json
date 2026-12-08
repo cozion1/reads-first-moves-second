@@ -1,0 +1,18 @@
+{
+  "environment_slug": "ece33938-7953-4a21-af2a-a796dfba62f7",
+  "preview_view": "top",
+  "operations": [
+    {"op": "create", "kind": "procedural_primitive", "id": "person-body", "name": "Person - body",
+     "template_key": "cyberwave/cylinder",
+     "parameters": {"radius": 0.22, "height": 1.45, "color": "#f59e0b", "material": "matte"},
+     "position": [1.6, 0.0, 0.0]},
+    {"op": "create", "kind": "procedural_primitive", "id": "person-head", "name": "Person - head",
+     "template_key": "cyberwave/cylinder",
+     "parameters": {"radius": 0.12, "height": 0.25, "color": "#fcd34d", "material": "matte"},
+     "position": [1.6, 0.0, 1.5]},
+    {"op": "create", "kind": "procedural_primitive", "id": "the-box", "name": "The box the person asks for",
+     "template_key": "cyberwave/box",
+     "parameters": {"width": 0.3, "height": 0.2, "depth": 0.25, "color": "#ef4444", "material": "matte"},
+     "position": [1.6, 1.4, 0.75]}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "environment_slug": "ece33938-7953-4a21-af2a-a796dfba62f7",
+  "preview_view": "isometric",
+  "operations": [
+    {"op": "create", "kind": "procedural_primitive", "id": "room-walls", "name": "Living room walls",
+     "template_key": "cyberwave/wall_loop",
+     "parameters": {"width": 6.0, "depth": 4.5, "height": 2.4, "thickness": 0.12, "open_side": "none",
+                    "door_side": "left", "door_width": 0.9, "door_height": 2.1, "color": "#e7dccb", "material": "concrete"},
+     "position": [0, 0, 0]},
+    {"op": "create", "kind": "twin", "registry_id": "waveshare/ugv-beast", "name": "Helper rover",
+     "position": [-2.0, 0.0, 0.0]},
+    {"op": "create", "kind": "twin", "registry_id": "cylinder", "name": "Person (standing)",
+     "position": [1.6, 0.0, 0.0]},
+    {"op": "create", "kind": "procedural_primitive", "id": "side-table", "name": "Side table with the box",
+     "template_key": "cyberwave/work_table",
+     "parameters": {"width": 0.9, "depth": 0.5, "height": 0.75, "top_thickness": 0.05, "leg_width": 0.05,
+                    "color": "#b45309", "material": "laminate_metal"},
+     "position": [1.6, 1.4, 0]},
+    {"op": "create", "kind": "twin", "registry_id": "camera", "name": "Room camera",
+     "position": [-2.6, -1.9, 2.1]}
+  ]
+}
