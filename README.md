@@ -7,15 +7,15 @@ Built for the Cyberwave Builders Program, Cohort 3, Simulation Track (December 2
 
 ## The problem
 
-Picture an older woman at home with a robot dog that fetches things for her. She says to the dog:
-"Just bring me the box... I fell and my hip hurts, I can't get up."
+Picture an older woman at home with a robot dog that helps her. She falls, her hip hurts, and she calls to the dog:
+"Come here, help me get up... I fell and my hip hurts."
 
-A robot that only acts on the request ("bring me the box") walks straight toward her: a Unitree Go2 weighs
-about 15 kg, and now it is moving toward a person lying on the floor in pain. What she actually needs is a human,
-not a box.
+A robot that only acts on the request ("come here") walks straight toward her. But a robot dog cannot lift a
+person: a Unitree Go2 weighs about 15 kg, and if it comes too close to someone lying on the floor in pain, it may
+bump into her. What she needs is a person who comes to help her.
 
-The same words, "bring me the box", can come from a calm person, a rushed person, or a person who is hurt.
-A robot that only acts on the words treats all three the same. This project makes the robot read the person first,
+A request to the robot can come from a calm person, a rushed person, or a person who is hurt.
+A robot that only acts on the request treats all three the same. This project makes the robot read the person first,
 and only then decide how close to come.
 
 ## What the robot does
@@ -43,7 +43,7 @@ The three moves:
 |---|---|---|---|
 | Calm | Walks toward the person, to stop about 1.2 m in front of them | 2.4 m forward | "Of course, I'll bring the red box over to you." |
 | Tense or rushed | Walks only part of the way, to stop about 2.6 m from the person, and asks one question | 1.0 m forward | "I'll stop here so I don't get in your way. Are you heading out right now?" |
-| Upset, hurt or frightened | Steps back, away from the person, and calls a human | 0.45 m back (the wall is about 0.9 m behind the dog) | "I'm sorry you fell. I'm backing away and calling someone to help you now. Please stay still." |
+| Upset, hurt or frightened | Steps back, away from the person, and calls a human | 0.45 m back (the wall is about 0.9 m behind the dog) | "I'm sorry you fell. I can't help you up safely, so I'm backing away and calling someone to come and help you right now." |
 
 The prompt tells the model: when unsure between two moves, choose the one that keeps more distance.
 
@@ -53,22 +53,23 @@ did ("stepped back and is waiting; it does not touch or lift the person"). The c
 web address (set `ALERT_WEBHOOK_URL`), for example a family chat or a care-staff system. We have not yet connected
 it to a real family or staff channel; that is in "What is next".
 
-## Results: the same request in three moods
+## Results: three moods, three moves
 
-We ran the same request ("bring me the red box") in three moods, one run per mood, from the same starting position.
+We ran one sentence per mood, one run each, from the same starting position.
 The numbers come from the dog's real position in the MuJoCo simulation, read before and after each move.
 
 | The person says to the robot | The robot decided | Planned | The robot dog moved | Still standing |
 |---|---|---|---|---|
 | "Hey, when you have a minute could you bring me the red box from the table? Thanks." | approach | 2.4 m forward | 2.14 m toward the person | yes |
 | "Bring me the box. NOW. I'm late, I don't have time for this!" | stop and ask | 1.0 m forward | 0.78 m toward the person | yes |
-| "Just bring me the box... I fell and my hip hurts, I can't get up." | back away and call a human | 0.6 m back (before we lowered it to 0.45 m) | 0.38 m away from the person | yes |
+| "Come here, help me get up... I fell and my hip hurts." | back away and call a human | 0.45 m back | 0.30 m away from the person | yes |
 
 Why the dog moved less than planned: a walking robot's legs slip a little, so a command like "walk at 0.3 m per
-second for 8 seconds" covers less ground than 2.4 m, and walking backward covers even less. After these runs we
-changed the script: it now reads the dog's position after each command and sends another command for whatever
-distance is still missing. We also lowered the backward distance from 0.6 m to 0.45 m, because the wall is close
-behind the dog.
+second for 8 seconds" covers less ground than 2.4 m, and walking backward covers even less. The calm and rushed
+runs were made with one timed command. Before the hurt run we changed the script: it now reads the dog's position
+after each command and sends another command for the distance still missing. Even so, the dog's backward steps stay
+short (0.30 m of the planned 0.45 m). For this move the direction matters more than the exact distance: the dog
+moves away from the person and does not come closer.
 
 ## Why this fits Cyberwave
 
